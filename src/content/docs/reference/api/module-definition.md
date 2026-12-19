@@ -16,7 +16,7 @@ The `0000.yaml` file is the master descriptor for a jamovi module. It is located
 | `authors` | A list of authors of the module. |
 | `description` | A short description of what the module does. |
 | `category` | (optional) `analyses` (default) or `plots`. Use `plots` only if the module's primary purpose is producing plots — see [Plot Modules](/tutorial/tuts0304-plot-modules) for guidance. |
-| `menuIcons` | (optional) Icons for your module's menus in the Analyses ribbon. Maps each `menuGroup` to the path of an SVG file, relative to the `jamovi/` directory. See [Module Icons](/api/module-icons). |
+| `menuIcons` | (optional) Icons for your module's menus in the Analyses and Plots ribbons. Maps each `menuGroup` to the path of an SVG file, relative to the `jamovi/` directory. See [Module Icons](/api/module-icons). |
 
 ## Example
 

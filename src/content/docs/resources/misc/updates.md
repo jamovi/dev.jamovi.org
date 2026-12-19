@@ -10,7 +10,7 @@ Welcome to the jamovi developer updates page. Here we track important changes to
 ## December 2026
 
 ### 🏷️ Module Icons (05-12-2026)
-The 28.21 version of jamovi lets modules supply their own icon for the Analyses ribbon, using the `menuIcons` property in `0000.yaml`. Older versions of jamovi ignore it, and show the generic icon. See [Module Icons](/api/module-icons).
+The 28.21 version of jamovi lets modules supply their own icons for the Analyses and Plots ribbons, using the `menuIcons` property in `0000.yaml`. Older versions of jamovi ignore it, and show the generic icon. See [Module Icons](/api/module-icons).
 
 ---
 
