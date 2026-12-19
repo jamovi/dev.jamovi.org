@@ -62,6 +62,7 @@ export const menu = [
     category: 'API (yaml)',
     items: [
       { text: 'Module Definition', href: '/api/module-definition' },
+      { text: 'Module Icons', href: '/api/module-icons' },
       { text: 'Analysis Definition', href: '/api/analysis-definition' },
       { text: 'Results Definition', href: '/api/results-definition' },
       { text: 'UI Definition', href: '/api/ui-definition' },
