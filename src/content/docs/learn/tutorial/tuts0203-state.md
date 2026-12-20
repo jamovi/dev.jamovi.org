@@ -136,7 +136,7 @@ When using `setState()` and `state`, an analysis will typically try and retrieve
 > Some R objects, when serialised, take up a lot of space. If these objects are large, then the save and restore process between analyses will be very sluggish. As such, it's worth investigating how large the objects you want to store will be. The following will give you the serialized size of an object in bytes:
 
 ```r
-length(serialize(object), connection=NULL)
+length(serialize(object, connection=NULL))
 ```
 
 **Next Step:** Now that you've mastered state management, let's explore **[Plotting](/tutorial/tuts0301-image-state-performance)** in jamovi.
