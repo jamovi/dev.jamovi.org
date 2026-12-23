@@ -33,10 +33,12 @@ All methods are accessed via `self$results$name`, where `name` matches the `name
 | `isFilled(key)` | Returns `TRUE` if this output has already been populated in the current run. |
 | `isNotFilled(key)` | Returns `TRUE` if this output has **not** yet been populated. Use as a guard to avoid redundant computation. |
 | `set(keys, titles, descriptions, measureTypes)` | Configures all columns at once. Each argument is a vector with one entry per column. Convenient for dynamic multi-column output where the number of columns depends on the data or options. |
-| `setTitle(title, index)` | Overrides `varTitle` at runtime for a single column. |
-| `setDescription(description, index)` | Overrides `varDescription` at runtime for a single column. |
+| `setTitle(title, key, index)` | Overrides `varTitle` at runtime for a single column. Use an explicitly named `index=` to select the column by position. |
+| `setDescription(description, key, index)` | Overrides `varDescription` at runtime for a single column. Use an explicitly named `index=` to select the column by position. |
 
 **Note on `key` and `index`:** These parameters are only relevant when `items > 1` (multi-column output). For the default single-output case (`items: 1`) you can omit them entirely — e.g. `self$results$myOutput$setValues(myVector)` is sufficient.
+
+For `setTitle()` and `setDescription()`, always name `index=` when selecting a column by position. The second positional argument is `key`, not `index`: `output$setTitle("Residuals", 2)` passes `2` as a key. Write `output$setTitle("Residuals", index=2)` instead. Omitting both selectors updates the first column.
 
 > [!IMPORTANT]
 > **`setRowNums` must receive `rownames()`, not `1:n`**
@@ -88,3 +90,15 @@ self$results$residsOV$set(keys, titles, descriptions, measureTypes)
 ```
 
 Each argument is a vector with one entry per column. After `set()`, populate each column by passing its `key` or `index` to `setValues()`.
+
+### 4. Update metadata for one column
+
+For an output configured with at least two columns, use an explicitly named `index=` to change the second column's title and description:
+
+```r
+output <- self$results$residsOV
+output$setTitle("Residuals from model 2", index=2)
+output$setDescription("Ordinary residuals from the second fitted model", index=2)
+```
+
+These calls change column metadata; they do not populate the column's values.
