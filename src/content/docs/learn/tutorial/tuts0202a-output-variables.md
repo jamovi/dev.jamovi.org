@@ -56,7 +56,7 @@ A few details worth noting:
 
 - **`name` must match the option name** in `.a.yaml`. This is how jamovi links the checkbox to the column. It is also how you access the element in R via `self$results$residsOV`.
 - **`varTitle`** is the column header written to the spreadsheet (as opposed to `title`, which labels the checkbox in the UI).
-- **`measureType: continuous`** marks the new column as a continuous variable in the spreadsheet. `measureType` describes how jamovi classifies the column — use `continuous` for numeric values, `nominal` or `ordinal` for categories, and `id` for identifier columns. This is distinct from the column `type` and format options used in results tables.
+- **`measureType: continuous`** marks the new column as a continuous variable in the spreadsheet. `measureType` describes how jamovi classifies the column — use `continuous` for numeric values, and `nominal` or `ordinal` for categories. This is distinct from the column `type` and format options used in results tables.
 ### 3. Populate the column in `.b.R`
 
 **Add** the output population code to your `.run()` method, after the main computation:

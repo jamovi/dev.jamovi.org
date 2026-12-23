@@ -5,19 +5,22 @@ type: article
 description: "Technical reference for the jamovi UI VariableLabel control, used for displaying variable names with their respective icons."
 output: html_document
 ---
-The `VariableLabel` control is used to represent a single variable within a `TargetLayoutBox`. It provides the visual representation of a "dropped" variable.
+The `VariableLabel` control displays a single variable, along with its icon. It's typically used as the `template` of a [`ListBox`](/ui/listbox), where it provides the visual representation of each "dropped" variable.
 
 ## Properties
 
 | Property | Description |
 | :--- | :--- |
-| `name` | The name of the option it binds to. |
+| `name` | The name of the option it binds to. Not needed when used as a `template`. |
 | `label` | (Optional) The title of the variable (usually automatically handled). |
 
 ## Example
 
 ```yaml
-- type: VariableLabel
-  name: dep
+- type: ListBox
+  name: deps
+  isTarget: true
+  template:
+    type: VariableLabel
 ```
 

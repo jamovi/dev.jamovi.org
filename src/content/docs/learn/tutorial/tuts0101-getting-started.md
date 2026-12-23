@@ -29,7 +29,7 @@ To install it, run the following command in your R console. Note that we are usi
 
 ```r
 # slow internet? you'll need to increase the R download timeout
-option(timeout=600)  # 10 minutes
+options(timeout=600)  # 10 minutes
 
 install.packages('jmvtools', repos=c('https://repo.jamovi.org', 'https://cran.r-project.org'))
 ```

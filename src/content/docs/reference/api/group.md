@@ -47,6 +47,7 @@ A `Group` is defined in the `.r.yaml` file and can contain other results element
     - name: statsTable
       type: Table
       title: Statistics
+      columns: []
 ```
 
 ### 2. Access the Group in R

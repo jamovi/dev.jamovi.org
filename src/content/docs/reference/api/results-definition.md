@@ -15,7 +15,7 @@ The header section of the `.r.yaml` file defines the identity of the results out
 ---
 name:  ttest
 title: Independent Samples T-Test
-jrs: '1.0'
+jrs: '1.1'
 
 items:
     - name: ...
@@ -26,7 +26,7 @@ items:
 | :--- | :--- |
 | `name` | The internal name of the analysis. Must correspond to the filename. |
 | `title` | The title displayed at the top of the jamovi results panel. |
-| `jrs` | The jamovi results spec version (typically `'1.0'`). Must be wrapped in quotes. |
+| `jrs` | The jamovi results spec version (typically `'1.1'`). Must be wrapped in quotes. |
 | `items` | An array of results elements that make up the results tree. |
 
 ## Results Elements

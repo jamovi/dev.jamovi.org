@@ -74,7 +74,7 @@ The `label` property of an `OptionControl` serves only to override the `title` p
 
 Event      | Description                               | 
 ------------- | ------------------------------------------|
-*change*  | Fires when the value of the control has changed.
+*changed*  | Fires when the value of the control has changed.
 *changing*  | Fires when the value of the control is about to change.
 
 

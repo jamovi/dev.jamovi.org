@@ -5,18 +5,21 @@ type: article
 description: "Technical reference for the jamovi UI TermLabel control, specifically designed for displaying interaction terms."
 output: html_document
 ---
-The `TermLabel` control is used to represent interaction terms (e.g., `A * B`) within a `TargetLayoutBox`. It is typically used in analyses with complex models like ANOVA or Regression.
+The `TermLabel` control displays a model term, including interactions (e.g., `A * B`). It's typically used as the `template` of a [`ListBox`](/ui/listbox), in analyses with complex models like ANOVA or Regression.
 
 ## Properties
 
 | Property | Description |
 | :--- | :--- |
-| `name` | The name of the option it binds to. |
+| `name` | The name of the option it binds to. Not needed when used as a `template`. |
 
 ## Example
 
 ```yaml
-- type: TermLabel
-  name: terms
+- type: ListBox
+  name: modelTerms
+  isTarget: true
+  template:
+    type: TermLabel
 ```
 

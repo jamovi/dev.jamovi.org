@@ -111,9 +111,11 @@ items:
       - name: norm
         title: Normality Test
         type: Table
+        columns: ...
       - name: eqv
         title: Homogeneity of Variances
         type: Table
+        columns: ...
 ```
 
 In the R API, you access these nested items through the group name: `self$results$assum$norm` and `self$results$assum$eqv`.

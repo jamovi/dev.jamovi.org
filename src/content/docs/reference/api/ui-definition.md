@@ -14,7 +14,7 @@ The header section defines the structure of the options panel. The file must be 
 ```yaml
 name:  ttest
 title: Independent Samples T-Test
-jus:   '2.0'
+jus:   '3.0'
 compilerMode: tame
 children:
   - type: ...
@@ -25,21 +25,21 @@ children:
 | :--- | :--- |
 | `name` | The internal name of the analysis. |
 | `title` | The title displayed at the top of the options panel. |
-| `jus` | The jamovi UI spec version (typically `'2.0'`). Must be wrapped in quotes. |
-| `compilerMode` | Controls how `jmvtools` handles the file. Either `tame` or `aggressive`. Defaults to `aggressive`. |
-| `events` | (Optional) Maps view-level events (e.g., `update`) to JavaScript handlers. |
+| `jus` | The jamovi UI spec version (typically `'3.0'`). Must be wrapped in quotes. |
+| `compilerMode` | Controls how `jmvtools` handles the file. Either `tame` or `aggressive`. Generated files are set to `aggressive`; if the property is missing, the file is treated as `tame`. |
+| `events` | (Optional) Maps view-level events (e.g., `updated`) to JavaScript handlers. Not needed with `jus: '3.0'`, where handlers are attached by name. |
 | `children` | An array of UI controls that define the layout of the panel. |
 
 ## Compiler Modes
 
-The `compilerMode` property determines how the jamovi compiler (`jmvtools`) interacts with your `.u.yaml` file. It defaults to `aggressive` when an analysis is first created.
+The `compilerMode` property determines how the jamovi compiler (`jmvtools`) interacts with your `.u.yaml` file. It's set to `aggressive` when an analysis is first created.
 
-- **`aggressive` (Default)**: The compiler will automatically regenerate and overwrite the `.u.yaml` file every time you install or build the module. This ensures the UI stays in sync with your `.a.yaml` but means **any manual changes to the UI definition will be lost.**
+- **`aggressive`**: The compiler will automatically regenerate and overwrite the `.u.yaml` file every time you install or build the module. This ensures the UI stays in sync with your `.a.yaml` but means **any manual changes to the UI definition will be lost.**
 - **`tame`**: The compiler will respect your manual edits. It will add new controls for any new options you define, but it will not overwrite or rearrange your existing structure. **You must set the mode to `tame` if you wish to hand-polish your UI layout.**
 
 ## UI Interactivity (JavaScript)
 
-For more complex UI behaviors, such as dynamically hiding controls or responding to user input with custom logic, jamovi allows you to attach JavaScript event handlers. These handlers are defined in a `.js` file in the `jamovi/js` directory and linked via the `events` property in your `.u.yaml`.
+For more complex UI behaviors, such as dynamically hiding controls or responding to user input with custom logic, jamovi allows you to attach JavaScript event handlers. These handlers are defined in a `.js` file in the `jamovi/js` directory and, with `jus: '3.0'`, are attached automatically based on their names.
 
 For a comprehensive guide on building interactive interfaces and a complete list of available events, see the **[Advanced Customisation](/ui/advanced-customisation)** tutorial.
 
@@ -88,6 +88,6 @@ If no `.u.yaml` file is provided, jamovi automatically generates a functional in
 | :--- | :--- |
 | `Bool` | `CheckBox` |
 | `List` | `ComboBox` |
-| `Variable` | `TargetLayoutBox` containing a `VariableLabel` |
-| `Variables` | `TargetLayoutBox` containing multiple `VariableLabel`s |
+| `Variable` | `TargetLayoutBox` containing a `VariablesListBox` that accepts one variable |
+| `Variables` | `TargetLayoutBox` containing a `VariablesListBox` |
 | `Integer` / `Number` | `TextBox` |

@@ -78,6 +78,7 @@ Open `jamovi/ttest.a.yaml`. This file uses **YAML**, a human-readable format for
 ---
 name:  ttest
 title: Independent Samples T-Test
+menuGroup: SuperAwesome  # the menu the analysis appears in
 jas:   "1.2"  # jamovi analysis spec (tells jamovi which API version to use)
 version: "1.0.0"
 
@@ -97,13 +98,13 @@ options:
       title: Hypothesis
       type: List
       options:
-        - name: notEqual
+        - name: two.sided
           title: Not equal
         - name: greater
           title: Greater
         - name: less
           title: Less
-      default: notEqual
+      default: two.sided
 
     - name: varEq
       title: Assume equal variances

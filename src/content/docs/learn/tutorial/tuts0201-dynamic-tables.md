@@ -42,7 +42,7 @@ name:  ttest
 title: Independent Samples T-Test
 menuGroup: SuperAwesome
 version: '1.0.0'
-jas: '1.1'
+jas: '1.2'
 
 options:
     - name: data
@@ -63,11 +63,11 @@ Having performed these modifications, your t-test UI should look something like:
 
 As can be seen, multiple dependent variables can now be specified.
 
-Now let's return to our .y.raml file, to the `rows` value in particular:
+Now let's return to our .r.yaml file, to the `rows` value in particular:
 
 ```yaml
 ...
-- name:  ttest
+    - name:  ttest
       title: Independent Samples T-Test
       type: Table
       rows: 1
@@ -80,7 +80,7 @@ The way we do this, is with what's called 'data-binding'. Data-binding is where 
 
 ```yaml
 ...
-- name:  ttest
+    - name:  ttest
       title: Independent Samples T-Test
       type: Table
       rows: (deps)

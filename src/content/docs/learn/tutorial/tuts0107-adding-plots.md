@@ -24,7 +24,7 @@ Plots are items in your results, so we need to add an `Image` entry to `jamovi/t
       renderFun: .plot
 ```
 
-*   **width & height:** These set the *initial* dimensions of the plot in pixels. Because jamovi plots are vector graphics, the user can stretch and resize them later. These values simply define the default aspect ratio.
+*   **width & height:** These set the *initial* dimensions of the plot in pixels. The user can resize the plot later, in which case jamovi draws it again at the new size.
 *   **renderFun: .plot:** This critically links your results definition to your R code. It tells jamovi exactly which function to call to draw this image. You can name this whatever you like (e.g., `.renderMyPlot`), as long as it perfectly matches the function name you'll soon write in your R file.
 
 ## 2. Configure Dependencies
@@ -69,7 +69,9 @@ ttestClass <- R6::R6Class("ttestClass",
             formula <- jmvcore::constructFormula(self$options$dep, self$options$group)
             formula <- as.formula(formula)
 
-            results <- stats::t.test(formula, self$data, var.equal=self$options$varEq)
+            results <- stats::t.test(formula, self$data,
+                alternative=self$options$alt,
+                var.equal=self$options$varEq)
 
             table <- self$results$ttest
             table$setRow(rowNo=1, values=list(
@@ -81,12 +83,13 @@ ttestClass <- R6::R6Class("ttestClass",
 
             # -- 3. NEW: Prepare Plot Data (State) --
             # Calculate means and standard errors for our plot
-            means <- aggregate(formula, self$data, mean)[, 2]
-            ses   <- aggregate(formula, self$data, function(x) sd(x) / sqrt(length(x)))[, 2]
+            groupMeans <- aggregate(formula, self$data, mean)
+            levels <- groupMeans[, 1]
+            means  <- groupMeans[, 2]
+            ses    <- aggregate(formula, self$data, function(x) sd(x) / sqrt(length(x)))[, 2]
             
             sel <- means - ses
             seu <- means + ses
-            levels <- base::levels(self$data[[self$options$group]])
 
             plotData <- data.frame(
                 level = levels,

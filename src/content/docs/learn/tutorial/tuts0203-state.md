@@ -33,13 +33,13 @@ Specifying a `clearWith` property lets us specify the circumstances where result
       title: Alternative hypothesis
       type: List
       options:
-        - name: notEqual
+        - name: two.sided
           title: Not equal
-        - name: oneGreater
+        - name: greater
           title: One greater
-        - name: twoGreater
+        - name: less
           title: Two greater
-      default: notEqual
+      default: two.sided
 
     - name: varEq
       title: Assume equal variances
@@ -100,7 +100,9 @@ Let's return to our t-test example, to the `.b.R` file. We might modify our `.ru
                 formula <- jmvcore::constructFormula(dep, self$options$group)
                 formula <- as.formula(formula)
             
-                results <- t.test(formula, self$data)
+                results <- t.test(formula, self$data,
+                    alternative=self$options$alt,
+                    var.equal=self$options$varEq)
             
                 table$setRow(rowKey=dep, values=list(  # set by rowKey!
                     t=results$statistic,

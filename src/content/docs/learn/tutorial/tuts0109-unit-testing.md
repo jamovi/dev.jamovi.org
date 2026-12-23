@@ -50,8 +50,8 @@ test_that("ttest produces correct p-values", {
     expect_equal(nrow(mainTable), 1)
     expect_true("p" %in% colnames(mainTable))
     
-    # Check a specific value (e.g., p-value should be ~0.08)
-    expect_equal(mainTable$p, 0.08, tolerance = 0.01)
+    # Check a specific value (e.g., p-value should be ~0.021)
+    expect_equal(mainTable$p, 0.0213, tolerance = 0.01)
 })
 ```
 

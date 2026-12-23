@@ -51,7 +51,9 @@ ttestClass <- R6::R6Class("ttestClass",
             formula <- as.formula(formula)
 
             # 3. Run the analysis
-            results <- stats::t.test(formula, self$data, var.equal=self$options$varEq)
+            results <- stats::t.test(formula, self$data,
+                alternative=self$options$alt,
+                var.equal=self$options$varEq)
 
             # 4. Populate the results panel
             self$results$text$setContent(results)

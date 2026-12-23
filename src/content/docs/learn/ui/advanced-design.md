@@ -107,6 +107,7 @@ Allows for the value to be edited.
 ```yaml
 - type: TextBox
   name: #optionName
+  format: string
 ```
 
 **Or you can use** : [`Label`](/ui/label)
@@ -185,7 +186,7 @@ Use multiple CheckBox's linked to the different sub-options.
 **You can use** : `VariablesListBox`
 
 ```yaml
-- type: VariableListBox
+- type: VariablesListBox
   name: #optionName
   isTarget: true
   maxItemCount: 1
@@ -209,7 +210,7 @@ Use multiple CheckBox's linked to the different sub-options.
 **You can use** : `VariablesListBox`
 
 ```yaml
-- type: VariableListBox
+- type: VariablesListBox
   isTarget: true
   name: #optionName
 ```

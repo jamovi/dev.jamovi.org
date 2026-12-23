@@ -59,7 +59,7 @@ Instead of the whole dataset, calculate the means and confidence intervals in `.
     
     # Calculate just what you need
     plotData <- aggregate(
-        as.formula(paste(dep, "~", group)), 
+        as.formula(jmvcore::constructFormula(dep, group)),
         data = self$data, 
         FUN = function(x) c(mean = mean(x), se = sd(x)/sqrt(length(x)))
     )
