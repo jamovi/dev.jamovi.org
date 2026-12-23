@@ -88,7 +88,9 @@ Update your `.run()` function to match the complete implementation below. Notice
     formula <- as.formula(formula)
 
     # 3. Run the analysis (using the stats namespace)
-    results <- stats::t.test(formula, self$data, var.equal=self$options$varEq)
+    results <- stats::t.test(formula, self$data,
+        alternative=self$options$alt,
+        var.equal=self$options$varEq)
 
     # 4. Populate the results panel
     self$results$text$setContent(results)

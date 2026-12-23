@@ -69,7 +69,9 @@ ttestClass <- R6::R6Class("ttestClass",
             formula <- jmvcore::constructFormula(self$options$dep, self$options$group)
             formula <- as.formula(formula)
 
-            results <- stats::t.test(formula, self$data, var.equal=self$options$varEq)
+            results <- stats::t.test(formula, self$data,
+                alternative=self$options$alt,
+                var.equal=self$options$varEq)
 
             table <- self$results$ttest
             table$setRow(rowNo=1, values=list(

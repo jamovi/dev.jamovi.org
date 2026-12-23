@@ -98,13 +98,13 @@ options:
       title: Hypothesis
       type: List
       options:
-        - name: notEqual
+        - name: two.sided
           title: Not equal
         - name: greater
           title: Greater
         - name: less
           title: Less
-      default: notEqual
+      default: two.sided
 
     - name: varEq
       title: Assume equal variances
