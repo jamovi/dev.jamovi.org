@@ -8,13 +8,13 @@ description: "Technical reference for the jamovi UI Label control, used for disp
 A `Label` is a simple control that displays text. It can take two inheritance forms depending on how it is setup. The first is a *static label* and the second is an *option label*.
 
 ## Option Label
-**Inherits from (`OptionControl`](ui-optioncontrol), [`ParentControl`](/ui/parentcontrol)**
+**Inherits from [`OptionControl`](/ui/optioncontrol), [`ParentControl`](/ui/parentcontrol)**
 
 A `Label` is by default an *option label* unless the `label` property is defined. An option `Label` will populate its display using the underlying option to which it has been assigned. For further information about option binding see [`OptionControl`](/ui/optioncontrol).
 
 ### Properties
 
-When bound to an option, there are no `Label` specific properties. All behavior can be achieved using the inherited properties of [`OptionControl`](/ui/optioncontrol) and [`OptionControl`](/ui/optioncontrol).
+When bound to an option, there are no `Label` specific properties. All behavior can be achieved using the inherited properties of [`OptionControl`](/ui/optioncontrol) and [`ParentControl`](/ui/parentcontrol).
 
 -------------
 
