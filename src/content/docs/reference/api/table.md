@@ -93,6 +93,9 @@ Sets the values in an existing row. `rowNo` is a number specifying the row numbe
 > [!IMPORTANT]
 > You must explicitly name the `rowNo` argument when calling this method: `setRow(rowNo=...)` to differentiate from `setRow(rowKey=...)`.
 
+> [!IMPORTANT]
+> The same applies to the methods below that identify a cell: always name the `rowKey` or `rowNo` argument, and preferably the others too, e.g. `setCell(rowNo=1, col='p', value=0.03)`.
+
 ### addFormat(rowKey, col, format)
 ### addFormat(rowNo,  col, format)
 
