@@ -17,7 +17,7 @@ name:  TTestIS
 title: Independent Samples T-Test
 menuGroup: T-Tests
 version: '1.0.0'
-jas: '1.0'
+jas: '1.2'
 
 options:
     - name: ...
@@ -31,7 +31,7 @@ property     | function
 name         | the name of the analysis. camel case. underscores are discouraged, dots are verboten.
 title        | the title of the analysis in title case.
 version      | the version of the analysis. should make use of [semantic versioning](https://semver.org/).
-jas          | the `jamovi analysis spec`. should be '1.0'. must be wrapped in quotes to prevent it being interpretted as a number.
+jas          | the `jamovi analysis spec`. should be '1.2'. must be wrapped in quotes to prevent it being interpretted as a number.
 menuGroup    | the name of the top level menu where the analysis should appear. for plot modules, use `.` to place the analysis at the root of the Plots tab. to give the menu an icon, see [Module Icons](/api/module-icons).
 menuSubgroup | (optional) places the menu entry under a subheading.
 menuTitle    | (optional) the title to be used in the menu. if unspecified, then the `title` is used.
@@ -60,7 +60,7 @@ The following option types are available in jamovi:
 | [**Variable**](/api/option-variable) | A single variable selection from the dataset. |
 | [**Variables**](/api/option-variables) | Multiple variable selections from the dataset. |
 | [**Terms**](/api/option-terms) | Model terms, including main effects and interactions. |
-| [**Group**](/api/option-group) | A container for organizing other options. |
+| [**Group**](/api/option-group) | Several values grouped into a single option. |
 | [**Action**](/api/option-action) | A button that triggers a specific task. |
 | [**Output**](/api/option-output) | An output variable written back to the spreadsheet. |
 | [**File**](/api/option-file) | One or more files selected from disk. |

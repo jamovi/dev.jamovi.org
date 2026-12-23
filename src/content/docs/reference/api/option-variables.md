@@ -18,10 +18,9 @@ In the jamovi UI, a `Variables` option is represented as a **Target Drop Box** t
 | `name` | string | The unique name of the option. |
 | `type` | string | Must be `Variables`. |
 | `title` | string | The label displayed in the UI. |
-| `suggested` | array | A list of suggested variable types. |
-| `permitted` | array | A list of permitted variable types. |
+| `suggested` | array | The measure types the option is intended for: `continuous`, `ordinal`, `nominal`, and/or `id`. A hint for the user; other types can still be assigned. |
+| `permitted` | array | The data types the option accepts: `numeric`, `factor`, and/or `id`. Defaults to `[numeric, factor]`. |
 | `rejectInf` | boolean | If `true`, errors on infinite values. Defaults to `true`. |
-| `rejectMissing` | boolean | If `true`, errors on missing values. Defaults to `false`. |
 
 ## R Implementation
 
@@ -35,8 +34,10 @@ In R, a `Variables` option is represented as a **character vector**. If no varia
 - name: deps
   type: Variables
   title: Dependent Variables
-  permitted:
+  suggested:
     - continuous
+  permitted:
+    - numeric
 ```
 
 ### 2. Implementation in R

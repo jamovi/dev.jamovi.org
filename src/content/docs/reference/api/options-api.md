@@ -35,7 +35,7 @@ The values returned are standard R types (logical, character, numeric, etc.) cor
 
 ## The Options Object API
 
-While the shorthand gives you the *value*, sometimes you need to interact with the **Option Object** itself. This is useful if you need to access metadata (like the option's title or default value) or if you are working with special types like [Actions](/api/option-action).
+While the shorthand gives you the *value*, sometimes you need to interact with the **Option Object** itself. This is useful if you need to access metadata (like the option's default value) or if you are working with special types like [Actions](/api/option-action).
 
 To get the underlying R6 object, use the `$option()` method:
 
@@ -44,29 +44,17 @@ To get the underlying R6 object, use the `$option()` method:
 opt <- self$options$option('myOption')
 
 # Access metadata
-title <- opt$title
 defaultValue <- opt$default
 ```
 
 ### When to use the Object API
 - **Actions**: To trigger an action via `self$options$option('myAction')$perform()`.
-- **Metadata**: If your logic needs to know the default value or the title of the option as defined in the YAML.
+- **Metadata**: If your logic needs to know the default value of the option as defined in the YAML.
 - **Advanced Logic**: If you are writing generic code that needs to inspect the properties of the options.
 
 ## Utility Methods
 
-The `self$options` object provides several utility methods to help manage parameters.
-
-### `as.list()`
-Converts all current option values into a standard R `list`. This is particularly useful when you want to pass all analysis parameters to an external function or a base R function.
-
-```r
-# Convert options to a list
-args <- self$options$as.list()
-
-# Pass to another function
-do.call(stats::t.test, args)
-```
+The `self$options` object provides the following utility method to help manage parameters.
 
 ### `has(name)`
 Checks if an option with the given name is defined in the analysis. This is useful for shared code that might be used across different analyses with slightly different option sets.
