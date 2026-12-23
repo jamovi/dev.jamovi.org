@@ -55,13 +55,9 @@ either `'raster'` (the default) or `'vector'`. A `'vector'` image is rendered as
 
 Older versions of jamovi ignore `mode`, and render the image as raster, so using it doesn't require a `minApp`.
 
-### renderFun
-
-a string specifying the name of the private method in the analysis class used for rendering the image.
-
 ### requiresData
 
-`TRUE` or `FALSE`, whether the image requires data to be rendered. If `TRUE`, the image will only be rendered if data is available.
+`TRUE` or `FALSE`, whether the render function needs access to the dataset. If `TRUE`, jamovi makes sure `self$data` is available while the image is being rendered.
 
 ## Methods
 
@@ -97,7 +93,7 @@ sets the image's mode, either `'raster'` or `'vector'`.
 
 ### 1. Define the Image in YAML
 
-First, you must define the image in your `.r.yaml` file and specify the `renderFun`.
+First, you must define the image in your `.r.yaml` file and specify the `renderFun`: the name of the private method that draws the image.
 
 ```yaml
 - name: plot
