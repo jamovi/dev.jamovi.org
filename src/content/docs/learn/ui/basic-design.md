@@ -33,7 +33,7 @@ To ensure your analysis feels like a native part of jamovi, follow these design 
 
 ### Controls
 
-As we've seen earlier in this tutorial series with our t-test example, each option is represented by one or more controls. Our list option was represented by a list box, boolean options were represented by checkboxes, and Variable options were represented as a box that variables could be dragged to.
+As we've seen earlier in this tutorial series with our t-test example, each option is represented by one or more controls. Our list option was represented by a dropdown, boolean options were represented by checkboxes, and Variable options were represented as a box that variables could be dragged to.
 
 Let's take a look at UI, and the .u.yaml file which is responsible for it:
 
@@ -81,7 +81,7 @@ children:
         name: varEq
 ```
 
-As can be seen, controls are arranged in a hierarchy. At the very top is a control of type `VariableSupplier`. It has two children: `deps` of type `VariablesListBox` and `group` of type `VariableListBox`. Together, these three controls create the variables list, and the 'Dependent Variables' and 'Grouping Variable' drop targets.
+As can be seen, controls are arranged in a hierarchy. At the very top is a control of type `VariableSupplier`. It has two children: `deps` of type `VariablesListBox` and `group` of type `VariablesListBox`. Together, these three controls create the variables list, and the 'Dependent Variables' and 'Grouping Variable' drop targets.
 
 Next is a `LayoutBox` which contains the hypothesis `ComboBox`, followed by another `LayoutBox` containing the equality of variances `CheckBox`. By default, items are laid out in a grid from top to bottom.
 
@@ -91,7 +91,7 @@ You can control how items are arranged using the `style` property of a `LayoutBo
 - `list` (default): Children are arranged vertically.
 - `inline`: Children are arranged horizontally.
 
-To add a heading or a custom label to a group of controls, you can use a `Label` control or wrap controls in a `LayoutBox` with a `label` property (like a `CollapseBox`).
+To add a heading or a custom label to a group of controls, you can place the controls inside a [`Label`](/ui/label), or inside a `CollapseBox`, which has a `label` property. (A `LayoutBox` doesn't have a `label`.)
 
 For more advanced layouts, you can use the `cell` property on child controls to place them in a specific grid position within a `LayoutBox`.
 

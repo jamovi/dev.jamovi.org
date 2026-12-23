@@ -16,7 +16,7 @@ All jamovi controls have the following properties.
 
 Property      | Description                               | Form
 ------------- | ------------------------------------------| --------------------
-`type`  | Set the type of control, for a list of types click [here](/ui/advanced-design#Controls). | enum of valid Control names
+`type`  | Set the type of control, for a list of types click [here](/ui/advanced-design#controls). | enum of valid Control names
 `name`  | The name of the control. This allows for access to the control when customizing behavior, for example enabling/disabling. It needs to be unique to all other controls. | Unique string
 `stage` | This is the stage of development. The control will only be visible in the appropriate jamovi instance. | 0 : released [always visible]<br />1 : under development<br />2 : proposed
 `margin`  | The level of spacing around the control when displayed. | *enum*: small, normal, large, none
