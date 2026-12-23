@@ -118,7 +118,7 @@ Inside the `.run()` function of your `.b.R` file, you can prepare the image. Use
     image <- self$results$plot
     
     # Store only what the plot needs
-    means <- tapply(self$data$y, self$data$x, mean)
+    means <- tapply(self$data$y, self$data$x, mean, na.rm=TRUE)
     image$setState(data.frame(x=names(means), y=as.numeric(means)))
 }
 ```
