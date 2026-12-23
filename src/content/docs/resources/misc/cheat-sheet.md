@@ -25,7 +25,7 @@ A quick reference for the essential components and commands used in jamovi modul
     <p>Run these from within your module directory in R:</p>
     <ul>
       <li><code>jmvtools::install()</code>: Compiles and installs the module into jamovi.</li>
-      <li><code>jmvtools::check()</code>: Validates the module structure.</li>
+      <li><code>jmvtools::check()</code>: Checks that jmvtools can find jamovi.</li>
       <li><code>jmvtools::prepare()</code>: Regenerates R source files from YAML.</li>
       <li><code>devtools::test()</code>: Runs the automated test suite.</li>
     </ul>
@@ -33,12 +33,12 @@ A quick reference for the essential components and commands used in jamovi modul
 
   <div class="cheat-card">
     <h3><span>📊</span> Data Types</h3>
-    <p>Used in <code>.a.yaml</code> for VariableSuppliers:</p>
+    <p>Used in <code>.a.yaml</code> as <code>suggested</code> types:</p>
     <ul>
-      <li><code>Continuous</code>: Scale/Interval data.</li>
-      <li><code>Nominal</code>: Categorical data.</li>
-      <li><code>Ordinal</code>: Ordered categorical data.</li>
-      <li><code>ID</code>: Identifiers (not usually analysed).</li>
+      <li><code>continuous</code>: Scale/Interval data.</li>
+      <li><code>nominal</code>: Categorical data.</li>
+      <li><code>ordinal</code>: Ordered categorical data.</li>
+      <li><code>id</code>: Identifiers (not usually analysed).</li>
     </ul>
   </div>
 
@@ -83,7 +83,7 @@ A quick reference for the essential components and commands used in jamovi modul
     <h3><span>💡</span> Pro Tips</h3>
     <ul>
       <li><strong>Guard Clauses</strong>: Use <code>if (is.null(self$options$dep)) return()</code> at the start of your <code>.run()</code> function to prevent errors when inputs are missing.</li>
-      <li><strong>Dev Mode</strong>: Enable <strong>Development Mode</strong> in jamovi settings to see advanced stack traces and debug output.</li>
+      <li><strong>Dev Mode</strong>: Enable <strong>Developer mode</strong> in the jamovi app menu (⋮) to see advanced stack traces and debug output.</li>
       <li><strong>Versioning</strong>: Increment your version in <code>0000.yaml</code> before sharing your <code>.jmo</code> file to ensure users see the update.</li>
     </ul>
   </div>

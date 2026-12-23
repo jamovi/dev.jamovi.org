@@ -13,7 +13,7 @@ Consistency is a core value of the jamovi experience. When users change their gl
 > **Where do these objects come from?**
 > jamovi **automatically passes** `ggtheme` and `theme` to your `.plot` function. You don't need to define them yourself; they are provided by the jamovi rendering system to ensure your plot matches the user's settings.
 
-Instead of manually applying a theme like `theme_bw()` or `jmvcore::theme_joy()`, you should use the `ggtheme` and `theme` arguments provided by jamovi.
+Instead of manually applying a theme like `theme_bw()` or `jmvcore::theme_default()`, you should use the `ggtheme` and `theme` arguments provided by jamovi.
 
 The correct signature for your rendering function is:
 
@@ -25,7 +25,7 @@ The correct signature for your rendering function is:
 
 ## Using `ggtheme`
 
-The `ggtheme` argument is a pre-configured `ggplot2` theme object. It contains all the structural styling (fonts, gridlines, background colors) that matches the user's current jamovi settings.
+The `ggtheme` argument is a pre-configured `ggplot2` theme object. It contains the structural styling (gridlines, background colors, text) and the color palette that match the user's current jamovi settings.
 
 To apply it, simply add it to your `ggplot` object:
 
@@ -44,17 +44,16 @@ To apply it, simply add it to your `ggplot` object:
 
 ### Why use `ggtheme`?
 
-1.  **Native Look and Feel:** Your plots will automatically match the jamovi UI, whether the user is using the default theme, a dark theme, or a high-contrast theme.
-2.  **Export Quality:** `ggtheme` is optimized for high-quality exports to PDF and Word, ensuring fonts and line weights are appropriate for publication.
-3.  **User Preference:** It respects the user's global font size and family settings.
+1.  **Native Look and Feel:** Your plots will automatically match the jamovi UI, whichever plot theme the user has selected.
+2.  **Color Palette:** Groups mapped to `fill` or `color` automatically use the color palette the user has selected.
 
 ## Using `theme`
 
-While `ggtheme` handles the overall look, the `theme` argument is a list containing specific color and fill properties. This is useful when you want your `geoms` (like bars or points) to use the official jamovi color palette.
+While `ggtheme` handles the overall look, the `theme` argument is a list containing specific color and fill properties. This is useful when you want to set the color of a `geom` (like bars or points) that isn't mapped to a group.
 
 Common properties include:
-- `theme$fill`: A vector of fill colors.
-- `theme$color`: A vector of stroke/line colors.
+- `theme$color`: Two stroke/line colors: a neutral dark grey, followed by a color from the palette.
+- `theme$fill`: Two fill colors: a neutral light color, followed by a color from the palette.
 
 ### Example: Using a Single Color
 
@@ -62,11 +61,13 @@ If you have a simple plot with only one group, you can access a single color fro
 
 ```r
 p <- ggplot(plotData, aes(x=x, y=y)) +
-    geom_point(color=theme$color[1]) + # Use the first color from the jamovi palette
+    geom_point(color=theme$color[2]) + # Use a color from the jamovi palette
     ggtheme
 ```
 
 ### Example: Using a Full Palette
+
+When colors represent groups, map the group to `fill` or `color`, and add `ggtheme`. It provides enough colors for any number of groups, so you don't need to add a scale such as `scale_fill_manual()`:
 
 ```r
 .plot = function(image, ggtheme, theme, ...) {
@@ -74,8 +75,7 @@ p <- ggplot(plotData, aes(x=x, y=y)) +
     
     p <- ggplot(plotData, aes(x=group, y=value, fill=group)) +
         geom_bar(stat="identity") +
-        scale_fill_manual(values=theme$fill) + # Use jamovi palette
-        ggtheme
+        ggtheme # Also applies the jamovi palette
     
     # Return the ggplot2 object
     return(p)
@@ -84,7 +84,7 @@ p <- ggplot(plotData, aes(x=x, y=y)) +
 
 ## Best Practices
 
-### 1. Always add `ggtheme` last
+### 1. Add `ggtheme` after your geoms
 To ensure that `ggtheme` can override any default `ggplot2` settings, it's generally best to add it towards the end of your plot construction.
 
 ### 2. Layering Customizations
@@ -93,6 +93,7 @@ If you need to add specific theme tweaks (like rotating axis labels), add them *
 ```r
 p <- p + 
     ggtheme +
+    # ggplot2's theme() function, not the theme argument
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
