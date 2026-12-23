@@ -24,7 +24,7 @@ In the jamovi UI, a `Variables` option is represented as a **Target Drop Box** t
 
 ## R Implementation
 
-In R, a `Variables` option is represented as a **character vector**. If no variables are assigned, it returns an empty character vector (`character(0)`).
+In R, a `Variables` option is represented as a **character vector**. If no variables are assigned, it is `NULL`, so use `length(self$options$name) == 0` to check for this.
 
 ## Examples
 
