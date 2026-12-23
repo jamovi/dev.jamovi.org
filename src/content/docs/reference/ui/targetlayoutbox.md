@@ -12,8 +12,7 @@ The `TargetLayoutBox` is a container that acts as a destination for items dragge
 | Property | Description |
 | :--- | :--- |
 | `label` | The label displayed above the drop target. |
-| `fixed` | (Optional) if `true`, the target has a fixed height. |
-| `children` | (Optional) Nested controls within the box. |
+| `children` | **Required.** The controls within the box, typically a `VariablesListBox` or a [`ListBox`](/ui/listbox). |
 
 ## Example
 
@@ -21,7 +20,8 @@ The `TargetLayoutBox` is a container that acts as a destination for items dragge
 - type: TargetLayoutBox
   label: Dependent Variables
   children:
-    - type: VariableLabel
-      name: dep
+    - type: VariablesListBox
+      name: deps
+      isTarget: true
 ```
 

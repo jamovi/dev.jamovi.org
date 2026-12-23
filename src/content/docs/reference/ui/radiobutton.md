@@ -63,7 +63,6 @@ Now binding solely to a `List` is not a valid configuration for a `RadioButton` 
       label: Interval
       suffix: '%'
       format: number
-      inputPattern: '[0-9]+'
       enable: (plotError_ci)
 - type: RadioButton
   name: plotError_se

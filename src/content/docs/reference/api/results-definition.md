@@ -41,12 +41,13 @@ The `items` property contains a collection of results elements. Each element typ
 | [**Image**](/api/image) | Plots and other graphical output. |
 | [**Group**](/api/group) | A container for organizing other elements into sections. |
 | [**Array**](/api/array) | A dynamic container for repeating elements (e.g., a table per factor level). |
-| [**Notice**](/api/notice) | Informational messages, warnings, or errors. |
 | [**Output**](/api/output) | An output variable written back to the spreadsheet. |
 | [**Preformatted**](/api/preformatted) | Raw, monospaced text output. |
 | [**Text**](/api/text) | Wrapped, paragraph-style text output. |
 | [**Html**](/api/html) | Custom, rich HTML content. |
 | [**Svg**](/api/svg) | Interactive SVG graphics, copied and exported like an image. |
+
+A [**Notice**](/api/notice) (an informational message, warning, or error) isn't defined in the `.r.yaml` file. Instead, you create it from R when it's needed.
 
 ## Common Element Properties
 

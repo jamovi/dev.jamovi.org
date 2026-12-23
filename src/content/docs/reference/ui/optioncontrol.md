@@ -40,7 +40,6 @@ This property is what's called a 'data-binding'. Data-binding is where the value
       label: ""
       suffix: equal groups
       format: number
-      inputPattern: "[0-9]+"
       enable: (pcEqGr)
 ```
 

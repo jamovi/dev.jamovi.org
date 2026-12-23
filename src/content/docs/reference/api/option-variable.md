@@ -18,10 +18,9 @@ In the jamovi UI, a `Variable` option is represented as a **Target Drop Box**. U
 | `name` | string | The unique name of the option. |
 | `type` | string | Must be `Variable`. |
 | `title` | string | The label displayed in the UI. |
-| `suggested` | array | A list of suggested variable types (e.g., `[continuous]`). |
-| `permitted` | array | A list of permitted variable types (e.g., `[continuous, ordinal, nominal]`). |
-| `rejectInf` | boolean | If `true`, the analysis will error if the variable contains infinite values. Defaults to `true`. |
-| `rejectMissing` | boolean | If `true`, the analysis will error if the variable contains missing values. Defaults to `false`. |
+| `suggested` | array | The measure types the option is intended for: `continuous`, `ordinal`, `nominal`, and/or `id`. A hint for the user; other types can still be assigned. |
+| `permitted` | array | The data types the option accepts: `numeric`, `factor`, and/or `id`. Defaults to `[numeric, factor]`. |
+| `rejectInf` | boolean | If `true`, the analysis will error if the variable contains infinite values. Defaults to `false`. |
 
 ## R Implementation
 
@@ -38,8 +37,7 @@ In R, a `Variable` option is represented as a **character string** (a character 
   suggested:
     - continuous
   permitted:
-    - continuous
-    - ordinal
+    - numeric
 ```
 
 ### 2. Implementation in R

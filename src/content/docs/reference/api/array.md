@@ -75,13 +75,13 @@ retrieves an item from the array by its `key`.
 
 ### 1. Define the Array in YAML
 
-In your `.r.yaml` file, you define an `Array` and provide an `items` template. This template defines what each element in the array will look like (e.g., a `Table`).
+In your `.r.yaml` file, you define an `Array` and provide a `template`. This defines what each element in the array will look like (e.g., a `Table`).
 
 ```yaml
 - name: modelResults
   title: Model Results
   type: Array
-  items:
+  template:
     type: Table
     title: Results for Variable
     columns:
@@ -113,7 +113,7 @@ In the `.run()` function of your `.b.R` file, you can dynamically add items to t
         table$setTitle(paste("Results for", dep))
         
         # Add a row to the new table
-        table$setRow(rowNo=1, values=list(
+        table$addRow(rowKey=1, values=list(
             var=dep,
             value=mean(self$data[[dep]], na.rm=TRUE)
         ))

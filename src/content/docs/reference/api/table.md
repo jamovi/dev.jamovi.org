@@ -146,7 +146,7 @@ In practice, when an analysis is changed or re-run, `init` notes are not restore
 
 ### 1. Define the Table in YAML
 
-A `Table` is defined in the `.r.yaml` file. It typically includes a list of `columns`, but can also be defined with no columns if they are to be added dynamically in the R implementation.
+A `Table` is defined in the `.r.yaml` file. It typically includes a list of `columns`, but `columns` can also be an empty list if they are to be added dynamically in the R implementation.
 
 #### Static Columns
 Defining a table with a fixed set of columns:
@@ -175,6 +175,7 @@ Defining a table that will have its columns added at runtime using the [`addColu
 - name: dynamicTable
   title: Results Table
   type: Table
+  columns: []
 ```
 
 ### 2. Implementation in R
